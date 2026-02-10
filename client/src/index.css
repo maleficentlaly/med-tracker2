@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Calming Green Palette */
+  --background: 150 30% 98%;
+  --foreground: 160 40% 20%;
+  
+  --primary: 150 45% 45%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 150 30% 92%;
+  --secondary-foreground: 160 40% 30%;
+  
+  --muted: 150 20% 94%;
+  --muted-foreground: 160 20% 50%;
+  
+  --accent: 150 40% 85%;
+  --accent-foreground: 160 40% 20%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 150 20% 88%;
+  --input: 150 20% 88%;
+  --ring: 150 45% 45%;
+  
+  --radius: 1rem;
+  
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Smooth transitions */
+  .transition-all-200 {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+}
+
+/* Custom Calendar Styles */
+.rdp {
+  margin: 0 !important;
+}
+
+.rdp-months {
+  justify-content: center;
+}
+
+.rdp-caption_label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.rdp-head_cell {
+  font-family: var(--font-display);
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.rdp-day {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border-radius: 9999px !important; /* Fully round */
+  transition: all 0.2s ease;
+}
+
+.rdp-day_selected:not([disabled]), 
+.rdp-day_selected:focus:not([disabled]), 
+.rdp-day_selected:active:not([disabled]), 
+.rdp-day_selected:hover:not([disabled]) {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 4px 12px hsl(var(--primary) / 0.3);
+  transform: scale(1.05);
+}
+
+.rdp-day_today {
+  background-color: transparent;
+  border: 2px solid hsl(var(--primary) / 0.3);
+  color: hsl(var(--foreground));
+  font-weight: 700;
+}
+
+.rdp-nav_button {
+  color: hsl(var(--primary));
+  background-color: hsl(var(--secondary));
+  border-radius: 12px;
+}
+
+.rdp-nav_button:hover {
+  background-color: hsl(var(--primary) / 0.1);
+}
